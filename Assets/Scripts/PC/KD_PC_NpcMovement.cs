@@ -69,14 +69,7 @@ public class KD_PC_NpcMovement : MonoBehaviour
     {
         Vector2 move = moveAction.ReadValue<Vector2>();
 
-        Vector3 movement = npcCam.transform.forward * move.y
-                         + transform.right * move.x;
-
-        if (Keyboard.current.spaceKey.isPressed)
-            movement += Vector3.up;
-
-        if (Keyboard.current.leftCtrlKey.isPressed)
-            movement += Vector3.down;
+        Vector3 movement = transform.forward * move.y + transform.right * move.x;
 
         movement = Vector3.ClampMagnitude(movement, 1f);
 
