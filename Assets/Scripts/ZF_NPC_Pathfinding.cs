@@ -133,4 +133,15 @@ public class ZF_NPC_Pathfinding : MonoBehaviour
     }
 
 
+    public void OnPossess()
+    {
+
+    }
+
+    public void OnRelease()
+    {
+
+    }
+
+
 }

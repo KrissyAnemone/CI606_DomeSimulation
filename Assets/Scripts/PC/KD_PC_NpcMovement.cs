@@ -35,6 +35,7 @@ public class KD_PC_NpcMovement : MonoBehaviour
         moveAction.Enable();
         lookAction.Enable();
 
+        npcPathfinding.OnPossess();
         npcPathfinding.enabled = false;
         npcPathfinding.agent.enabled = false;
 
@@ -51,6 +52,7 @@ public class KD_PC_NpcMovement : MonoBehaviour
             npcPathfinding.enabled = true;
             npcMovement.enabled = false;
             npcPathfinding.agent.enabled = true;
+            npcPathfinding.OnRelease();
 
             Instantiate(pcPrefab, transform.position, transform.rotation);
         }
