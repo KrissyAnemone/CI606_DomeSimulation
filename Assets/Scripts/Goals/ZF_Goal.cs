@@ -13,14 +13,14 @@ public class ZF_Goal : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        LayerToMask = ~LayerToMask;
+        //LayerToMask = ~LayerToMask;
         endPos = transform.position;
         GetComponent<MeshRenderer>().enabled = false;
     }
 
     public Vector3 GetPosition() { return endPos; }
 
-    GameObject[] GetWaypointArray(bool isHandicapped) // Get waypoint array
+    public GameObject[] GetWaypointArray(bool isHandicapped) // Get waypoint array
     {
         GameObject[] waypointList;
         if (isHandicapped) waypointList = Accessibility_Waypoints;
@@ -61,6 +61,8 @@ public class ZF_Goal : MonoBehaviour
         GameObject npc = pathfinding.gameObject;
         GameObject[] waypointAr = GetWaypointArray(pathfinding.isHandicapped);
 
+        if (CheckGoalInSight(npc)) return gameObject; // If goal in sight go straight there
+
         for (int i = waypointAr.Length-1; i >= 0; i--) // Start from final waypoint and work back
         {
             GameObject waypoint = waypointAr[i]; // Waypoint
@@ -70,8 +72,29 @@ public class ZF_Goal : MonoBehaviour
             }
         }
 
-        Debug.Log("Default to first wp");
-        return waypointAr[0];
+        Debug.Log("Default to closest wp");
+        return GetClosestWaypoint(npc, waypointAr);
+    }
+
+    public bool CheckGoalInSight(GameObject npc)
+    {
+        return WaypointInSight(npc, gameObject);
+    }
+
+    GameObject GetClosestWaypoint(GameObject npc, GameObject[] waypointAr)
+    {
+        GameObject closest = waypointAr[0];
+        float distance = Mathf.Infinity;
+        foreach (GameObject wp in waypointAr)
+        {
+            float currentD = Vector3.Distance(npc.transform.position, wp.transform.position);
+            if (distance > currentD)
+            {
+                distance = currentD;
+                closest = wp;
+            }
+        }
+        return closest;
     }
 
     bool WaypointInSight(GameObject npc, GameObject waypoint)

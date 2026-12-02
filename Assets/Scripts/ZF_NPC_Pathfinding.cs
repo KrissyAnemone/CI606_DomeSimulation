@@ -26,7 +26,13 @@ public class ZF_NPC_Pathfinding : MonoBehaviour
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        GetComponent<Rigidbody>().isKinematic = true;
         agent.speed = startSpeed;
+    }
+
+    public float GetBaseSpeed()
+    {
+        return startSpeed;
     }
 
     public void SetGoal(GameObject newGoal) // By GameObject
@@ -135,13 +141,29 @@ public class ZF_NPC_Pathfinding : MonoBehaviour
 
     public void OnPossess()
     {
+        GetComponent<Rigidbody>().isKinematic = true;
 
+        if (leader != gameObject)
+        {
+            // Remove this npc from group for all members of group
+            ZF_NPC_Pathfinding[] npcGroupCopy = npcGroup.ToArray();
+            foreach (ZF_NPC_Pathfinding npc in npcGroupCopy)
+            {
+                npc.npcGroup.Remove(this);
+            }
+
+            // Reset group status
+            inGroup = false;
+            leader = null;
+        }
     }
 
     public void OnRelease()
     {
-
+        GetComponent<Rigidbody>().isKinematic = false;
+        SetGoal(goal.GetFirstWaypoint(this));
     }
+
 
 
 }

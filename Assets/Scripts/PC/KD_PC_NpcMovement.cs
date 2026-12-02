@@ -21,10 +21,15 @@ public class KD_PC_NpcMovement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        
+    }
+
+    private void OnEnable()
+    {
         npcPathfinding = GetComponent<ZF_NPC_Pathfinding>();
         npcMovement = GetComponent<KD_PC_NpcMovement>();
 
-        moveSpeed = npcPathfinding.agent.speed;
+        moveSpeed = npcPathfinding.GetBaseSpeed();
 
         moveAction = new InputAction("Move", InputActionType.Value);
         moveAction.AddCompositeBinding("2DVector").With("Up", "<Keyboard>/w").With("Down", "<Keyboard>/s").With("Left", "<Keyboard>/a").With("Right", "<Keyboard>/d");

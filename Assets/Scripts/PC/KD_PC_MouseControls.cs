@@ -26,7 +26,6 @@ public class KD_PC_MouseControls : MonoBehaviour
                         npcMovement.enabled = true;
                         if (npcMovement.npcCam != null)
                         {
-                            Debug.Log("Hello");
                             npcMovement.npcCam.enabled = true;
                         }
                     }

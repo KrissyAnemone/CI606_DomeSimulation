@@ -14,7 +14,15 @@ public class ZF_Waypoint : MonoBehaviour
             Vector3 destination = npc.agent.destination;
             destination.y = transform.position.y;
 
-            if (destination != transform.position) return; // Continue if this waypoint was the destination of that npc
+            if (destination != transform.position) // Continue if this waypoint was the destination of that npc
+            {
+                /*if (destination == npc.goal.GetWaypointArray(npc.isHandicapped)[0].transform.position) // If npc is doing to first waypoint, double check there aren't any more valid waypoints
+                {
+                    Debug.Log("TRIGGERED");
+                    npc.goal.GetFirstWaypoint(npc);
+                }*/
+                return;
+            }
 
             // Get next waypoint and set it in npc
             Vector3 nextwaypoint = npc.goal.GetNextWaypoint(npc.isHandicapped, gameObject);
