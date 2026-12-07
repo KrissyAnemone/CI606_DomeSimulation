@@ -141,7 +141,7 @@ public class ZF_NPC_Pathfinding : MonoBehaviour
 
     public void OnPossess()
     {
-        GetComponent<Rigidbody>().isKinematic = true;
+        GetComponent<Rigidbody>().isKinematic = false;
 
         if (leader != gameObject)
         {
@@ -160,7 +160,7 @@ public class ZF_NPC_Pathfinding : MonoBehaviour
 
     public void OnRelease()
     {
-        GetComponent<Rigidbody>().isKinematic = false;
+        GetComponent<Rigidbody>().isKinematic = true;
         SetGoal(goal.GetFirstWaypoint(this));
     }
 
