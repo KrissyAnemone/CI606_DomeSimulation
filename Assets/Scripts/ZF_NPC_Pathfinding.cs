@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 
 public class ZF_NPC_Pathfinding : MonoBehaviour
 {
@@ -14,6 +15,8 @@ public class ZF_NPC_Pathfinding : MonoBehaviour
     public GameObject leader;
 
     private NavMeshAgent leaderAgent;
+
+    public bool eventControlled = false;
     
 
     // Editor Variables
@@ -55,6 +58,8 @@ public class ZF_NPC_Pathfinding : MonoBehaviour
     
     private void Update()
     {
+        if (eventControlled) return; // If controlled by a seperate 'event' then don't intefere
+
         if (inGroup && leader && leader != gameObject)
         {
             SetGoal(leader);

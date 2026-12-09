@@ -72,7 +72,7 @@ public class ZF_Goal : MonoBehaviour
             }
         }
 
-        Debug.Log("Default to closest wp");
+        //Debug.Log("Default to closest wp");
         return GetClosestWaypoint(npc, waypointAr);
     }
 

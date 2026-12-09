@@ -28,7 +28,7 @@ public class ZF_Waypoint : MonoBehaviour
             Vector3 nextwaypoint = npc.goal.GetNextWaypoint(npc.isHandicapped, gameObject);
             npc.SetGoal(nextwaypoint);
 
-            Debug.Log("NEXT");
+            //Debug.Log("NEXT");
         }
     }
 }
