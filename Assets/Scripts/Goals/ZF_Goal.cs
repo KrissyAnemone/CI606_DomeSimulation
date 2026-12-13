@@ -26,7 +26,7 @@ public class ZF_Goal : MonoBehaviour
         if (isHandicapped) waypointList = Accessibility_Waypoints;
         else waypointList = Normal_Waypoints;
 
-        if (Normal_Waypoints.Length == 0) waypointList = Accessibility_Waypoints; // Default to accessible if there is no seperate normal path
+        if (Normal_Waypoints == null || Normal_Waypoints.Length == 0) waypointList = Accessibility_Waypoints; // Default to accessible if there is no seperate normal path
         return waypointList;
     }
 

@@ -126,7 +126,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZF_Goal
   Normal_Waypoints: []
-  Accessibility_Waypoints: []
+  Accessibility_Waypoints:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   LayerToMask:
     serializedVersion: 2
     m_Bits: 256
