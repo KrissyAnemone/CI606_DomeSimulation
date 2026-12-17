@@ -30,7 +30,7 @@ public class ZF_Goal : MonoBehaviour
         return waypointList;
     }
 
-    public Vector3 GetNextWaypoint(bool isHandicapped, GameObject currentWP)
+    public Vector3 GetNextWaypointPos(bool isHandicapped, GameObject currentWP)
     {
         GameObject[] waypointList = GetWaypointArray(isHandicapped);
 
@@ -46,6 +46,7 @@ public class ZF_Goal : MonoBehaviour
             return waypointList[index+1].transform.position; // Go to next waypoint
         }
     }
+
 
     public int FindWP(GameObject[] wpAr, GameObject find)
     {

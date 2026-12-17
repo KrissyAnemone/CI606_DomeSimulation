@@ -25,8 +25,9 @@ public class ZF_Waypoint : MonoBehaviour
             }
 
             // Get next waypoint and set it in npc
-            Vector3 nextwaypoint = npc.goal.GetNextWaypoint(npc.isHandicapped, gameObject);
+            Vector3 nextwaypoint = npc.goal.GetNextWaypointPos(npc.isHandicapped, gameObject);
             npc.SetGoal(nextwaypoint);
+            npc.lastWP = this;
 
             //Debug.Log("NEXT");
         }

@@ -17,6 +17,9 @@ public class ZF_NPC_Pathfinding : MonoBehaviour
     private NavMeshAgent leaderAgent;
 
     public bool eventControlled = false;
+    public ZF_Waypoint lastWP = null;
+    public bool allowElevatorPickup = false;
+
     
 
     // Editor Variables
@@ -55,10 +58,23 @@ public class ZF_NPC_Pathfinding : MonoBehaviour
     {
         agent.SetDestination(newGoal);
     }
+
+    public void ContinueFromEventControl()
+    {
+        eventControlled = false;
+        GetComponent<Rigidbody>().isKinematic = true;
+        if (lastWP == null) return;
+        SetGoal(goal.GetNextWaypointPos(isHandicapped, lastWP.gameObject));
+    }
     
     private void Update()
     {
-        if (eventControlled) return; // If controlled by a seperate 'event' then don't intefere
+        if (eventControlled)
+        {
+            agent.speed = startSpeed;
+            return; // If controlled by a seperate 'event' then don't intefere with speed and pathfinding
+        }
+
 
         if (inGroup && leader && leader != gameObject)
         {
