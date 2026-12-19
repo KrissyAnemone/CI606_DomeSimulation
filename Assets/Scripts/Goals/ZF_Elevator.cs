@@ -1,6 +1,4 @@
-using NUnit.Framework;
 using System;
-using System.Drawing;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -10,28 +8,40 @@ public class ZF_Elevator : MonoBehaviour
     [SerializeField] GameObject doors;
     [SerializeField] AnimationClip openDoors;
     [SerializeField] AnimationClip closeDoors;
- 
+
+    [SerializeField] BoxCollider[] offloadVolumes;
     [SerializeField] Transform[] points;
-    [SerializeField] BoxCollider checkVolume;
-    [SerializeField] Transform npcParent;
-    public GameObject CentrePoint;
+    private int pointIndex = 0;
 
+    private int direction = 1;
     [SerializeField] float speed;
-    [SerializeField] int capacity;
 
-    public bool waitingToClose = false;
-    public bool waitingForBoarding = false;
-    private ZF_NPC_Pathfinding[] boardingNPCs;
+    //[SerializeField] BoxCollider checkVolume;
+
+    [SerializeField] Transform npcParent;
+    //public GameObject CentrePoint;
+    
+    [SerializeField] ZF_NPC_Space[] spaces;
+    private int capacity;
+    public int numNPCs = 0;
+
+    //public bool waitingToClose = false;
+    //public bool waitingForBoarding = false;
+    //private ZF_NPC_Pathfinding[] boardingNPCs;
 
     private float animLength;
     private Vector3 objective;
     private bool inTrip = false;
 
-    private bool called = false;
-    public UnityEvent callArived = new UnityEvent();
+    [SerializeField] float elevatorWaitTime = 2;
+
+    //private bool called = false;
+    //public UnityEvent callArived = new UnityEvent();
 
     private void Start()
     {
+        capacity = spaces.Length;
+
         if (!openDoors || !closeDoors) return;
 
         animLength = openDoors.length;
@@ -43,7 +53,7 @@ public class ZF_Elevator : MonoBehaviour
 
         OpenDoors();
 
-        //Invoke(nameof(TestTrip), 3f); // Test Trip
+        Invoke(nameof(TestTrip), 3f); // Test Trip
     }
     private void Update()
     {
@@ -63,7 +73,8 @@ public class ZF_Elevator : MonoBehaviour
             transform.Translate(new(0, -difference, 0));
             inTrip = false;
             OpenDoors();
-            if (!called)
+
+            /*if (!called)
             {
                 waitingToClose = true;
                 Invoke(nameof(WaitAndClose), animLength); // Close doors once NPCs all moved out
@@ -71,18 +82,90 @@ public class ZF_Elevator : MonoBehaviour
             else
             {
                 callArived.Invoke();
-            }
+            }*/
 
             // Tell NPCs to move out
-            if (boardingNPCs.Length == 0) return;
-            foreach (ZF_NPC_Pathfinding npc in boardingNPCs)
+            //if (boardingNPCs.Length == 0) return;
+            /*foreach (ZF_NPC_Pathfinding npc in boardingNPCs)
             {
                 npc.ContinueFromEventControl();
-            }
+            }*/
+
+            Invoke(nameof(OnArrived), animLength);
         }
     }
 
+    void NextPoint()
+    {
+        if (pointIndex + direction == points.Length || pointIndex + direction == -1)
+        {
+            direction *= -1;
+            //Debug.Log("PIVOT");
+        }
+        pointIndex += direction;
+        objective = points[pointIndex].position;
+    }
 
+    void OnArrived()
+    {
+        // Offload any npcs
+        OffloadNPCs();
+
+        // Prepare to move on
+        NextPoint();
+
+        float waitTime = elevatorWaitTime - animLength;
+        if (waitTime < animLength) waitTime = animLength;
+        Invoke(nameof(StartTrip), waitTime);
+    }
+
+    void OffloadNPCs()
+    {
+        foreach (ZF_NPC_Space space in spaces)
+        {
+            if (space.IsSpaceOccupied())
+            {
+                
+                ZF_NPC_Pathfinding npc = space.DetatchNPC();
+                numNPCs--;
+                Vector3 offloadPos = GetOffloadPosition();
+
+                npc.agent.enabled = false;
+
+                npc.rigidBody.position = offloadPos;
+                npc.transform.position = offloadPos;
+                //Debug.Log($"Offload: {offloadPos} Transform: {npc.transform.position} Rigidbody: {npc.rigidBody.transform.position}");
+
+                npc.agent.enabled = true;
+                npc.ContinueFromEventControl();
+            }
+
+        }
+    }
+
+    Vector3 GetOffloadPosition()
+    {
+        BoxCollider volume = offloadVolumes[pointIndex];
+        return new Vector3(
+            UnityEngine.Random.Range(volume.bounds.min.x, volume.bounds.max.x),
+            UnityEngine.Random.Range(volume.bounds.min.y, volume.bounds.max.y),
+            UnityEngine.Random.Range(volume.bounds.min.z, volume.bounds.max.z)
+        );
+    }
+
+    public void BoardNPC(ZF_NPC_Pathfinding npc)
+    {
+        for (int i = 0; i < spaces.Length; i++)
+        {
+            if (!spaces[i].IsSpaceOccupied())
+            {
+                // Board NPC
+                spaces[i].AddNPC(npc);
+                numNPCs++;
+                return;
+            }
+        }
+    }
     
 
     public void OpenDoors()
@@ -106,11 +189,11 @@ public class ZF_Elevator : MonoBehaviour
         Invoke(nameof(SetInTripTrue), animLength); // Wait for doors to close then set inMove to true
     }
 
-    public void Call(Transform point)
+   /* public void Call(Transform point)
     {
         called = true;
         StartTrip(point);
-    }
+    }*/
 
     void SetInTripTrue()
     {
@@ -138,7 +221,7 @@ public class ZF_Elevator : MonoBehaviour
         StartTrip(points[1]);
     }
 
-    bool CheckEmpty()
+    /*bool CheckEmpty()
     {
         foreach (Transform npc in npcParent.GetComponentsInChildren<Transform>())
         {
@@ -205,5 +288,5 @@ public class ZF_Elevator : MonoBehaviour
         {
             Debug.Log("Edit Wait Board");
         }
-    }
+    }*/
 }

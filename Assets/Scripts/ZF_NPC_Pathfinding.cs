@@ -17,10 +17,10 @@ public class ZF_NPC_Pathfinding : MonoBehaviour
     private NavMeshAgent leaderAgent;
 
     public bool eventControlled = false;
-    public ZF_Waypoint lastWP = null;
+    public GameObject lastWP = null;
     public bool allowElevatorPickup = false;
 
-    
+    public Rigidbody rigidBody;
 
     // Editor Variables
     [Header("Editor Variables")]
@@ -64,7 +64,7 @@ public class ZF_NPC_Pathfinding : MonoBehaviour
         eventControlled = false;
         GetComponent<Rigidbody>().isKinematic = true;
         if (lastWP == null) return;
-        SetGoal(goal.GetNextWaypointPos(isHandicapped, lastWP.gameObject));
+        SetGoal(goal.GetNextWaypointPos(isHandicapped, lastWP));
     }
     
     private void Update()

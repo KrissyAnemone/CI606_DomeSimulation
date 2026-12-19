@@ -12,7 +12,7 @@ public class ZF_ElevatorQueue : MonoBehaviour
 
     List<ZF_NPC_Pathfinding> npcList;
 
-    private bool waitingForElevator = false;
+    //private bool waitingForElevator = false;
     private void Start()
     {
         npcList = new List<ZF_NPC_Pathfinding>();
@@ -20,17 +20,71 @@ public class ZF_ElevatorQueue : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        GameObject obj = other.gameObject;
+        if (WayPointFunction(other))
+        {
+            ZF_NPC_Pathfinding npc = other.GetComponent<ZF_NPC_Pathfinding>();
+            if (npc) npcEnter(npc);
+
+            //waitingForElevator = true;
+        }
+
+        /*GameObject obj = other.gameObject;
         if (obj.CompareTag("NPC"))
         {
             ZF_NPC_Pathfinding npc = obj.GetComponent<ZF_NPC_Pathfinding>();
             if (npc) npcEnter(npc);
 
-            waitingForElevator = true;
-        }
+            //waitingForElevator = true;
+        }*/
     }
 
     void npcEnter(ZF_NPC_Pathfinding npc)
+    {
+        npcList.Add(npc);
+        npc.eventControlled = true;
+        npc.agent.destination = transform.position;
+    }
+
+    private void Update()
+    {
+        WaitForElevator();
+    }
+
+    void WaitForElevator()
+    {
+        if (npcList.Count == 0) return;
+        if (elevator.transform.position.y == point.transform.position.y)
+        {
+            // Board them
+            Invoke(nameof(BoardNPCs), elevator.GetAnimLength());
+        }
+    }
+
+    void BoardNPCs()
+    {
+        // Get number of npcs to board
+        int numBoard = elevator.GetCapacity() - elevator.numNPCs;
+        if (numBoard > npcList.Count) numBoard = npcList.Count;
+
+
+        // Loop through and add npcs to elevator numBoard times
+        ZF_NPC_Pathfinding[] npcAr = npcList.ToArray();
+
+        int i = 0;
+        foreach (ZF_NPC_Pathfinding npc in npcAr)
+        {
+            if (!(i < numBoard)) return;
+
+            elevator.BoardNPC(npc);
+            npcList.Remove(npc);
+
+            i++;
+        }
+    }
+
+
+
+    /*void npcEnter(ZF_NPC_Pathfinding npc)
     {
         npcList.Add(npc);
         npc.eventControlled = true;
@@ -105,5 +159,37 @@ public class ZF_ElevatorQueue : MonoBehaviour
 
         elevator.TriggerWaitForBoarding(elevatorList.ToArray(), nextPoint);
 
+    }*/
+
+    bool WayPointFunction(Collider collision)
+    {
+        // Check if collided with PC
+        if (!collision.gameObject.CompareTag("NPC")) return false;
+        ZF_NPC_Pathfinding npc = collision.gameObject.GetComponent<ZF_NPC_Pathfinding>();
+        if (!npc) return false;
+
+        if (!npc.inGroup || npc.leader == npc.gameObject) // Continue if alone or leader
+        {
+            Vector3 destination = npc.agent.destination;
+            destination.y = transform.position.y;
+
+            if (destination != transform.position) // Continue if this waypoint was the destination of that npc
+            {
+                /*if (destination == npc.goal.GetWaypointArray(npc.isHandicapped)[0].transform.position) // If npc is doing to first waypoint, double check there aren't any more valid waypoints
+                {
+                    Debug.Log("TRIGGERED");
+                    npc.goal.GetFirstWaypoint(npc);
+                }*/
+                return false;
+            }
+
+            // Get next waypoint and set it in npc
+            Vector3 nextwaypoint = npc.goal.GetNextWaypointPos(npc.isHandicapped, gameObject);
+            npc.SetGoal(nextwaypoint);
+            npc.lastWP = gameObject;
+
+            //Debug.Log("NEXT");
+        }
+        return true;
     }
 }

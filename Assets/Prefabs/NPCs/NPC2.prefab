@@ -186,6 +186,10 @@ MonoBehaviour:
   npcGroup: []
   inGroup: 0
   leader: {fileID: 0}
+  eventControlled: 0
+  lastWP: {fileID: 0}
+  allowElevatorPickup: 0
+  rigidBody: {fileID: 4032643914754174559}
   startSpeed: 2
   LeaderWaitSpeedReduction: 1
   FollowerCatchupSpeedIncrease: 0.5
