@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ZF_NPC_Space : MonoBehaviour
@@ -5,16 +6,13 @@ public class ZF_NPC_Space : MonoBehaviour
     [SerializeField] Transform npcParent;
     ZF_NPC_Pathfinding npc = null;
 
-    public void AddNPC(ZF_NPC_Pathfinding newNPC)
+    public void AttachNPC(ZF_NPC_Pathfinding newNPC)
     {
-        if (npc == null)
-        {
-            npc = newNPC;
+        npc = newNPC;
 
-            npc.transform.parent = transform;
-            npc.transform.position = transform.position;
-            npc.agent.enabled = false;
-        }
+        npc.transform.parent = transform;
+        npc.transform.position = transform.position;
+        npc.agent.enabled = false;
     }
 
     public ZF_NPC_Pathfinding DetatchNPC()
@@ -30,5 +28,27 @@ public class ZF_NPC_Space : MonoBehaviour
     public bool IsSpaceOccupied()
     {
         return !(npc == null);
+    }
+
+    public void DirectNPC(ZF_NPC_Pathfinding newNPC)
+    {
+        npc = newNPC;
+        npc.eventControlled = true;
+        npc.agent.destination = transform.position;
+
+        WaitForPCNear();
+
+    }
+
+    void WaitForPCNear()
+    {
+        if (npc == null) return;
+        float distance = Vector3.Distance(transform.position, npc.transform.position);
+        if (distance < 2)
+        {
+            AttachNPC(npc);
+            return;
+        }
+        else Invoke(nameof(WaitForPCNear), 1f);
     }
 }

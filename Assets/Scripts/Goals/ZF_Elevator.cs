@@ -146,7 +146,7 @@ public class ZF_Elevator : MonoBehaviour
             if (!spaces[i].IsSpaceOccupied())
             {
                 // Board NPC
-                spaces[i].AddNPC(npc);
+                spaces[i].AttachNPC(npc);
                 numNPCs++;
                 return;
             }
