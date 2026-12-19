@@ -73,13 +73,7 @@ public class ZF_NPC_Pathfinding : MonoBehaviour
     {
         if (!agent) agent = GetComponent<NavMeshAgent>();
         goal = newGoal;
-        //if (goal) agent.SetDestination(goal.transform.position);
     }
-
-    /*public void SetGoal(Vector3 newGoal) // By position
-    {
-        agent.SetDestination(newGoal);
-    }*/
 
     public void ContinueFromEventControl()
     {

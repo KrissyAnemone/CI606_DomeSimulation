@@ -21,11 +21,6 @@ public class ZF_Waypoint : MonoBehaviour
 
             if (destination != transform.position || npc.lastSetGO != gameObject) // Continue if this waypoint was the destination of that npc
             {
-                /*if (destination == npc.goal.GetWaypointArray(npc.isHandicapped)[0].transform.position) // If npc is doing to first waypoint, double check there aren't any more valid waypoints
-                {
-                    Debug.Log("TRIGGERED");
-                    npc.goal.GetFirstWaypoint(npc);
-                }*/
                 return false;
             }
 

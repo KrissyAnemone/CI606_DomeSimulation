@@ -16,18 +16,12 @@ public class ZF_Elevator : MonoBehaviour
     private int direction = 1;
     [SerializeField] float speed;
 
-    //[SerializeField] BoxCollider checkVolume;
-
     [SerializeField] Transform npcParent;
-    //public GameObject CentrePoint;
     
     [SerializeField] ZF_NPC_Space[] spaces;
     private int capacity;
     public int numNPCs = 0;
 
-    //public bool waitingToClose = false;
-    //public bool waitingForBoarding = false;
-    //private ZF_NPC_Pathfinding[] boardingNPCs;
 
     private float animLength;
     private Vector3 objective;
@@ -35,8 +29,6 @@ public class ZF_Elevator : MonoBehaviour
 
     [SerializeField] float elevatorWaitTime = 2;
 
-    //private bool called = false;
-    //public UnityEvent callArived = new UnityEvent();
 
     private void Start()
     {
@@ -84,23 +76,6 @@ public class ZF_Elevator : MonoBehaviour
             transform.Translate(new(0, -difference, 0));
             inTrip = false;
             OpenDoors();
-
-            /*if (!called)
-            {
-                waitingToClose = true;
-                Invoke(nameof(WaitAndClose), animLength); // Close doors once NPCs all moved out
-            }
-            else
-            {
-                callArived.Invoke();
-            }*/
-
-            // Tell NPCs to move out
-            //if (boardingNPCs.Length == 0) return;
-            /*foreach (ZF_NPC_Pathfinding npc in boardingNPCs)
-            {
-                npc.ContinueFromEventControl();
-            }*/
 
             Invoke(nameof(OnArrived), animLength);
         }
@@ -200,12 +175,6 @@ public class ZF_Elevator : MonoBehaviour
         Invoke(nameof(SetInTripTrue), animLength); // Wait for doors to close then set inMove to true
     }
 
-   /* public void Call(Transform point)
-    {
-        called = true;
-        StartTrip(point);
-    }*/
-
     void SetInTripTrue()
     {
         inTrip = true;
@@ -231,73 +200,4 @@ public class ZF_Elevator : MonoBehaviour
     {
         StartTrip(points[1]);
     }
-
-    /*bool CheckEmpty()
-    {
-        foreach (Transform npc in npcParent.GetComponentsInChildren<Transform>())
-        {
-            CapsuleCollider capsule = npc.gameObject.GetComponent<CapsuleCollider>();
-            if (capsule == null) continue;
-            if (checkVolume.bounds.Intersects(capsule.bounds)) return false; // Overlaps with a character
-        }
-        return true; // Didn't overlap with any characters
-    }
-
-    bool CheckFullyBoarded()
-    {
-        int num = 0;
-        foreach (Transform npc in npcParent.GetComponentsInChildren<Transform>())
-        {
-            CapsuleCollider capsule = npc.gameObject.GetComponent<CapsuleCollider>();
-            if (capsule == null) continue;
-            if (checkVolume.bounds.Intersects(capsule.bounds)) num++;
-            if (num == boardingNPCs.Length) return true;
-        }
-        return false; // Number of npcs didn't reach capacity
-    }
-
-    void WaitAndClose() // Loop waiting 
-    {
-        if (!waitingToClose) return; // Loop cancelled
-        Debug.Log("Elevator waiting to close...");
-        if (CheckEmpty()) // Cancel loop and close doors once elevator is empty
-        {
-            waitingToClose = false;
-            CloseDoors();
-        }
-        else Invoke(nameof(WaitAndClose), 1f); // Repeat after 1 second
-    }
-
-    void WaitForBoarding()
-    {
-        if (!waitingForBoarding) return; // Loop cancelled
-        //Debug.Log("Elevator waiting to be filled...");
-        if (CheckFullyBoarded()) // Cancel loop and close doors once all npcs have boarded
-        {
-            waitingForBoarding = false;
-            Debug.Log($"Fully boarded {boardingNPCs.Length}");
-            StartTrip();
-        }
-        else Invoke(nameof(WaitForBoarding), 1f);
-    }
-
-    public void TriggerWaitForBoarding(ZF_NPC_Pathfinding[] boardNPCs, Transform nextPoint)
-    {
-        if (boardNPCs.Length == 0) return;
-        
-        objective = nextPoint.position;
-        boardingNPCs = new ZF_NPC_Pathfinding[boardNPCs.Length];
-        boardingNPCs = boardNPCs;
-
-        if (waitingForBoarding == false)
-        {
-            waitingForBoarding = true;
-            WaitForBoarding();
-            Debug.Log("Trigger Wait Board");
-        }
-        else
-        {
-            Debug.Log("Edit Wait Board");
-        }
-    }*/
 }
