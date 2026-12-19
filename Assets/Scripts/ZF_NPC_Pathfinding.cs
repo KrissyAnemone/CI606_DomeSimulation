@@ -13,12 +13,16 @@ public class ZF_NPC_Pathfinding : MonoBehaviour
     public List<ZF_NPC_Pathfinding> npcGroup;
     public bool inGroup;
     public GameObject leader;
+    public ZF_NPC_Pathfinding leaderScript;
 
     private NavMeshAgent leaderAgent;
 
     public bool eventControlled = false;
-    public GameObject lastWP = null;
+    
     public bool allowElevatorPickup = false;
+
+    public GameObject lastWP = null;
+    public GameObject lastSetGO = null;
 
     public Rigidbody rigidBody;
 
@@ -44,9 +48,27 @@ public class ZF_NPC_Pathfinding : MonoBehaviour
     public void SetGoal(GameObject newGoal) // By GameObject
     {
         if (!agent) agent = GetComponent<NavMeshAgent>();
-        if (goal) agent.SetDestination(newGoal.transform.position);
+
+        agent.SetDestination(newGoal.transform.position);
+        lastSetGO = newGoal;
     }
 
+    public void SetGoal(ZF_NPC_Pathfinding leader)
+    {
+        if (!agent) agent = GetComponent<NavMeshAgent>();
+
+
+        if (!leaderScript.eventControlled)
+        {
+            agent.SetDestination(leader.transform.position);
+            lastSetGO = leaderScript.lastSetGO;
+        }
+        else
+        {
+            //lastSetGO = leader.lastWP;
+            agent.SetDestination(lastSetGO.transform.position);
+        }
+    }
     public void SetGoal(ZF_Goal newGoal) // By Goal Script
     {
         if (!agent) agent = GetComponent<NavMeshAgent>();
@@ -54,17 +76,18 @@ public class ZF_NPC_Pathfinding : MonoBehaviour
         //if (goal) agent.SetDestination(goal.transform.position);
     }
 
-    public void SetGoal(Vector3 newGoal) // By position{
+    /*public void SetGoal(Vector3 newGoal) // By position
     {
         agent.SetDestination(newGoal);
-    }
+    }*/
 
     public void ContinueFromEventControl()
     {
         eventControlled = false;
-        GetComponent<Rigidbody>().isKinematic = true;
-        if (lastWP == null) return;
-        SetGoal(goal.GetNextWaypointPos(isHandicapped, lastWP));
+        //GetComponent<Rigidbody>().isKinematic = true;
+        //if (lastWP == null) return;
+        //SetGoal(goal.GetNextWaypointPos(isHandicapped, lastWP));
+        SetGoal(lastSetGO);
     }
     
     private void Update()
@@ -78,7 +101,8 @@ public class ZF_NPC_Pathfinding : MonoBehaviour
 
         if (inGroup && leader && leader != gameObject)
         {
-            SetGoal(leader);
+            if (leaderAgent.enabled && !leaderScript.eventControlled) SetGoal(leaderScript);
+            else agent.destination = lastSetGO.transform.position;
         }
         if (leader == gameObject)
         {
@@ -105,11 +129,13 @@ public class ZF_NPC_Pathfinding : MonoBehaviour
 
         leader = slowestMember;
         leaderAgent = leader.GetComponent<NavMeshAgent>();
+        leaderScript = leader.GetComponent<ZF_NPC_Pathfinding>();
 
         foreach (ZF_NPC_Pathfinding npc in npcGroup)
         {
             npc.leader = leader;
             npc.leaderAgent = leaderAgent;
+            npc.leaderScript = leaderScript;
         }
 
 

@@ -10,7 +10,7 @@ public class ZF_ElevatorQueue : MonoBehaviour
     [SerializeField] Transform nextPoint;
     [SerializeField] ZF_Elevator elevator;
 
-    List<ZF_NPC_Pathfinding> npcList;
+    private List<ZF_NPC_Pathfinding> npcList;
 
     //private bool waitingForElevator = false;
     private void Start()
@@ -20,7 +20,7 @@ public class ZF_ElevatorQueue : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (WayPointFunction(other))
+        if (CheckCollision(other))
         {
             ZF_NPC_Pathfinding npc = other.GetComponent<ZF_NPC_Pathfinding>();
             if (npc) npcEnter(npc);
@@ -43,6 +43,9 @@ public class ZF_ElevatorQueue : MonoBehaviour
         npcList.Add(npc);
         npc.eventControlled = true;
         npc.agent.destination = transform.position;
+        npc.lastWP = gameObject;
+        npc.lastSetGO = npc.goal.GetNextWaypointPos(npc.isHandicapped, gameObject);
+        //Debug.Log("Queue Set");
     }
 
     private void Update()
@@ -173,7 +176,7 @@ public class ZF_ElevatorQueue : MonoBehaviour
             Vector3 destination = npc.agent.destination;
             destination.y = transform.position.y;
 
-            if (destination != transform.position) // Continue if this waypoint was the destination of that npc
+            if (destination != transform.position || npc.lastSetGO != gameObject) // Continue if this waypoint was the destination of that npc
             {
                 /*if (destination == npc.goal.GetWaypointArray(npc.isHandicapped)[0].transform.position) // If npc is doing to first waypoint, double check there aren't any more valid waypoints
                 {
@@ -184,12 +187,27 @@ public class ZF_ElevatorQueue : MonoBehaviour
             }
 
             // Get next waypoint and set it in npc
-            Vector3 nextwaypoint = npc.goal.GetNextWaypointPos(npc.isHandicapped, gameObject);
-            npc.SetGoal(nextwaypoint);
+            GameObject nextwaypoint = npc.goal.GetNextWaypointPos(npc.isHandicapped, gameObject);
+            //npc.SetGoal(nextwaypoint);
+            npc.lastSetGO = nextwaypoint;
             npc.lastWP = gameObject;
+
+            return true;
 
             //Debug.Log("NEXT");
         }
+
+        if (npc.lastSetGO != gameObject) return false;
         return true;
+    }
+
+    bool CheckCollision(Collider collision)
+    {
+        if (!collision.gameObject.CompareTag("NPC")) return false;
+        ZF_NPC_Pathfinding npc = collision.gameObject.GetComponent<ZF_NPC_Pathfinding>();
+        if (!npc) return false;
+
+        if (npc.lastSetGO == gameObject) return true;
+        return false;
     }
 }

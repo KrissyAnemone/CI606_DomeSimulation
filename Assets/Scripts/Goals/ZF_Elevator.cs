@@ -51,10 +51,21 @@ public class ZF_Elevator : MonoBehaviour
         anim.AddClip(openDoors, "Open");
         anim.AddClip(closeDoors, "Close");
 
-        OpenDoors();
+        //OpenDoors();
 
-        Invoke(nameof(TestTrip), 3f); // Test Trip
+        //Invoke(nameof(TestTrip), 3f); // Test Trip
+
+        OpenDoors();
+        Invoke(nameof(TriggerTripLoop), animLength);
+        
     }
+
+    void TriggerTripLoop()
+    {
+        NextPoint();
+        StartTrip();
+    }
+
     private void Update()
     {
         if (inTrip) MoveTrip();

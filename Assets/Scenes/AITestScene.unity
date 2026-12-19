@@ -144,7 +144,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 14677193}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf4d76e6cf5b56942a4793a8f2bacce8, type: 3}
   m_Name: 
@@ -152,11 +152,11 @@ MonoBehaviour:
   Npc_Prefabs:
   - {fileID: 1721305353015311944, guid: ec6500785502e4145af69173ab8bb075, type: 3}
   Goals:
-  - {fileID: 1233067217}
+  - {fileID: 1028532970}
   SpawnVolume: {fileID: 0}
   NpcParent: {fileID: 1519010943}
-  NumNpcs: 7
-  MaxGroupSize: 3
+  NumNpcs: 15
+  MaxGroupSize: 5
   StagedEntryTime: 1
 --- !u!65 &14677195
 BoxCollider:
@@ -188,7 +188,7 @@ Transform:
   m_GameObject: {fileID: 14677193}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -63.13, y: 5.56, z: 83.36}
+  m_LocalPosition: {x: -67.36, y: 5.56, z: 75.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3204,20 +3204,20 @@ PrefabInstance:
       objectReference: {fileID: 65637193}
     - target: {fileID: 162473900469574047, guid: e7659bce7a6025f4293cecdc7a9b6a33, type: 3}
       propertyPath: Accessibility_Waypoints.Array.size
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 162473900469574047, guid: e7659bce7a6025f4293cecdc7a9b6a33, type: 3}
       propertyPath: 'Accessibility_Waypoints.Array.data[0]'
       value: 
-      objectReference: {fileID: 408042108}
+      objectReference: {fileID: 1510398290}
     - target: {fileID: 162473900469574047, guid: e7659bce7a6025f4293cecdc7a9b6a33, type: 3}
       propertyPath: 'Accessibility_Waypoints.Array.data[1]'
       value: 
-      objectReference: {fileID: 1874033873}
+      objectReference: {fileID: 0}
     - target: {fileID: 162473900469574047, guid: e7659bce7a6025f4293cecdc7a9b6a33, type: 3}
       propertyPath: 'Accessibility_Waypoints.Array.data[2]'
       value: 
-      objectReference: {fileID: 389982420}
+      objectReference: {fileID: 0}
     - target: {fileID: 162473900469574047, guid: e7659bce7a6025f4293cecdc7a9b6a33, type: 3}
       propertyPath: 'Accessibility_Waypoints.Array.data[3]'
       value: 
@@ -4833,6 +4833,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1027213712}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1028532970 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 162473900469574047, guid: e7659bce7a6025f4293cecdc7a9b6a33, type: 3}
+  m_PrefabInstance: {fileID: 671425626}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6c82dd726dc96b4d8e2a5e42b89ee2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZF_Goal
 --- !u!1 &1037487509
 GameObject:
   m_ObjectHideFlags: 0
@@ -5391,7 +5402,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1242414099}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf4d76e6cf5b56942a4793a8f2bacce8, type: 3}
   m_Name: 
@@ -6224,6 +6235,75 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1490543583}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1510398290
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1510398293}
+  - component: {fileID: 1510398292}
+  - component: {fileID: 1510398291}
+  m_Layer: 0
+  m_Name: ElevatorQueueVolume (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1510398291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1510398290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bdf877a0ca90bd4e8934815923e0d93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZF_ElevatorQueue
+  point: {fileID: 1176729699}
+  nextPoint: {fileID: 244061956}
+  elevator: {fileID: 1160051736}
+--- !u!65 &1510398292
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1510398290}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 5, y: 2, z: 5}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!4 &1510398293
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1510398290}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -53.63, y: 5.54, z: 79.82}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1519010943
 GameObject:
   m_ObjectHideFlags: 0
@@ -6923,7 +7003,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1649149799}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf4d76e6cf5b56942a4793a8f2bacce8, type: 3}
   m_Name: 
@@ -9156,6 +9236,7 @@ SceneRoots:
   - {fileID: 811102688}
   - {fileID: 1160051735}
   - {fileID: 1169710664}
+  - {fileID: 1510398293}
   - {fileID: 2065961442}
   - {fileID: 1837779837}
   - {fileID: 1233900148}

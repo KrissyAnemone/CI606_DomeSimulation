@@ -30,7 +30,7 @@ public class ZF_Goal : MonoBehaviour
         return waypointList;
     }
 
-    public Vector3 GetNextWaypointPos(bool isHandicapped, GameObject currentWP)
+    public GameObject GetNextWaypointPos(bool isHandicapped, GameObject currentWP)
     {
         GameObject[] waypointList = GetWaypointArray(isHandicapped);
 
@@ -38,12 +38,12 @@ public class ZF_Goal : MonoBehaviour
         if (index == -1)
         {
             Debug.Log("Error: Next waypoint not found");
-            return endPos;
+            return gameObject;
         }
         else
         {
-            if (index == waypointList.Length - 1) return endPos; // Go to goal
-            return waypointList[index+1].transform.position; // Go to next waypoint
+            if (index == waypointList.Length - 1) return gameObject; // Go to goal
+            return waypointList[index+1]; // Go to next waypoint
         }
     }
 
